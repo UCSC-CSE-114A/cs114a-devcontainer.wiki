@@ -15,7 +15,7 @@ system.  The devcontainer configuration is part of each CSE114A assignment.
 2. Click on 'Yes I trust the authors' at the popup (if it appears).
 3. You should get a popup that says: "Folder contains a Dev Container configuration file." Click `Reopen in Container`.
 5. Wait while Docker downloads builds the devcontainer.  This could take a while, and might benefit from a good internet connection.
-6. Once the container is built, try opening a terminal on your devcontainer by selecting `Terminal -> New Terminal`. The prompt will probably something like `vscode ➜ ~ $`.
+6. Once the container is built, try opening a terminal on your devcontainer by selecting `Terminal -> New Terminal`. The prompt will probably read something like `vscode ➜ ~ $`.
 
 ## Troubleshooting
 #### Devcontainer fails to start 

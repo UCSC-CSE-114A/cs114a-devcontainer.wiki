@@ -22,6 +22,16 @@ system.  The devcontainer configuration is part of each CSE114A assignment.
 Some versions of the VSCode extension *Remote - Containers* have a bug that interrupts automatic installation scripts.  Make sure you are 
 using the latest version.
 
+#### Docker needs `root` or `sudo` permission to start
+Most of Linux installation of Docker uses rootful mode. Please follow the instructions in [https://docs.docker.com/engine/install/linux-postinstall/](https://docs.docker.com/engine/install/linux-postinstall/) to enable managing docker for non-root users.
+
+#### `You are not the owner of '/workspaces/.../'. Aborting to protect file permissions.`
+You may receive this error message while attempting to compile in devcontainer running on Windows platform, due to the incompatible access control scheme used by Windows and Linux. To solve this issue, run the following command **within the devcontainer**, **under the directory of `/workspaces`**
+
+```sh
+sudo chown -R $USER:$USER ./*
+```
+
 #### `ExitFailure (-9) (THIS MAY INDICATE OUT OF MEMORY).`
 This probably means that your docker container does not have enough memory allocated to build the Haskell dependencies.  GHC is known to be a memory hog!  You will probably have better luck by increasing the maximum memory Docker is permitted to use by going to Preferences -> Resources and increasing the Memory slider to at least 4GB. 
 

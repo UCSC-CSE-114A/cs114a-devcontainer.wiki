@@ -38,7 +38,7 @@ This probably means that your docker container does not have enough memory alloc
 If your machine has <= 8GB in physical memory, you might be able to get by with less by repeatedly re-running the failed `stack install ...` command until all the packages manage to install.  See [this SO post](https://stackoverflow.com/questions/56496852/problem-building-a-docker-container-with-haskell-stack-how-can-i-ensure-that-ha) for inspiration.
 
 ### Apple M1 
-There is a version of Dev Container image built for ARM64 architecture (including Apple M-series CPUs). Docker should automatically pull the image of this version for you if you are running docker on Apple M-series Mac.
+There is a version of Dev Container image built for ARM64 architecture (including Apple M-series CPUs), so that the container can run natively on ARM-based CPUs. Docker should automatically pull the image of this version for you if you are running docker on Apple M-series Mac.
 
 ## Troubleshooting (Codespaces)
 ### `withBinaryFile: resource exhausted (No space left on device)`

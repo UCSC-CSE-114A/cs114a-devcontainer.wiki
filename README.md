@@ -38,17 +38,7 @@ This probably means that your docker container does not have enough memory alloc
 If your machine has <= 8GB in physical memory, you might be able to get by with less by repeatedly re-running the failed `stack install ...` command until all the packages manage to install.  See [this SO post](https://stackoverflow.com/questions/56496852/problem-building-a-docker-container-with-haskell-stack-how-can-i-ensure-that-ha) for inspiration.
 
 ### Apple M1 
-Since the devcontainer is an x86_64 image, there are some potential issues getting it to run on the new Apple M1 CPU.  The best advice at the moment is to try installing Rosetta 2 to emulate the x86_64 architecture when running the devcontainer. 
-Run this to install Rosetta. 
-```softwareupdate --install-rosetta```
-Then download and install [Docker for Mac](https://docs.docker.com/desktop/mac/install/).  
-Next, open the (potentially hidden) directory `cs114a-devcontainer-<version>/.devcontainer` and edit `Dockerfile`.
-Change 
-```FROM haskell:${VARIANT}```
-to
-```FROM --platform=linux/amd64 haskell:${VARIANT}```
-
-This tells Docker to run the image under emulation (via Rosetta).
+There is a version of Dev Container image built for ARM64 architecture (including Apple M-series CPUs). Docker should automatically pull the image of this version for you if you are running docker on Apple M-series Mac.
 
 ## Troubleshooting (Codespaces)
 ### `withBinaryFile: resource exhausted (No space left on device)`
